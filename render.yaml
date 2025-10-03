@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: helpi-admin
+    env: python
+    autoDeploy: true
+    buildCommand: |
+      pip install -r requirements.txt
+      python manage.py migrate
+      python manage.py collectstatic --noinput || true
+    startCommand: gunicorn helpi_admin.wsgi:application --bind 0.0.0.0:$PORT
+    plan: free
+    envVars:
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: DJANGO_ALLOWED_HOSTS
+        value: "api.helpi.it"
+      - key: CORS_ALLOWED_ORIGINS
+        value: "https://www.helpi.it,https://helpi.it"
+      - key: EMAIL_HOST
+        value: "smtp.gmail.com"
+      - key: EMAIL_PORT
+        value: "587"
+      - key: EMAIL_HOST_USER
+        value: "helpi.amministrazione@gmail.com"
+      - key: EMAIL_HOST_PASSWORD
+        value: "REDACTED_SET_IN_ENV"
+      - key: EMAIL_USE_TLS
+        value: "True"
+      - key: DEFAULT_FROM_EMAIL
+        value: "HelPI <helpi.amministrazione@gmail.com>"
+      - key: ADMIN_NOTIFY_EMAIL
+        value: "helpi.amministrazione@gmail.com"
+      - key: RECAPTCHA_SECRET
+        value: ""

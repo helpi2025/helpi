@@ -1,0 +1,19 @@
+version: '3.9'
+services:
+  web:
+    build: .
+    ports: ['8000:8000']
+    environment:
+      - DJANGO_SECRET_KEY=dev-insecure-secret
+      - DJANGO_DEBUG=False
+      - DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1
+      - CORS_ALLOWED_ORIGINS=http://localhost:8000
+      - EMAIL_HOST=mailhog
+      - EMAIL_PORT=1025
+      - EMAIL_USE_TLS=False
+      - DEFAULT_FROM_EMAIL=HelPI <no-reply@localhost>
+      - ADMIN_NOTIFY_EMAIL=admin@localhost
+    depends_on: [mailhog]
+  mailhog:
+    image: mailhog/mailhog:v1.0.1
+    ports: ['8025:8025']
